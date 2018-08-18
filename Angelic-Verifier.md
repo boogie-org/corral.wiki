@@ -56,7 +56,7 @@ We describe details of the property language in the next section.
 
 ## AV annotations
 
-These are some annotations that are understood by the different AV modules. 
+These are some annotations on the input Boogie file that are understood by the different AV modules. 
 
 ### Annotations understood by AvHarnessInstrumentation (AVH) and FastAVN
 
@@ -107,10 +107,10 @@ However, in many applications of AV to SDV, we do need to retain some amount of 
 
 There are two sets of unit tests:
 1. Basic AV regressions:
-See examples in: **AddOns/AngelicVerifierNull/test/avn-regressions**/\*.bpl
+See examples in: <https://github.com/boogie-org/corral/tree/master/AddOns/AngelicVerifierNull/test/avn-regressions>
 The script *run.bat* runs these regressions.
 
 2. AV with Property instrumentation:
-See examples in: **AddOns/AngelicVerifierNull/test/propinst-regressions**/
+See examples in: <https://github.com/boogie-org/corral/tree/master/AddOns/AngelicVerifierNull/test//propinst-regressions>
 The script *run.bat* runs these regressions.
 
