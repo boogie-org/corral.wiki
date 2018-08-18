@@ -48,7 +48,11 @@ It takes a program, and runs AvHarnessInstrument on it. If the input program had
 
 ### **PropInst.exe**
 
-The property instrumentation tool PropInst.exe takes as input (a) a Boogie file, and (b) an AV property (AVP) file (.avp extension) and produces a new Boogie file where the properties are instrumented. We describe details of the property language in the next section. 
+The property instrumentation tool PropInst.exe takes as input (a) a Boogie file, and (b) an AV property (AVP) file (.avp extension) and produces a new Boogie file where the properties are instrumented. 
+
+There are several example properties described here <https://github.com/boogie-org/corral/tree/master/AddOns/PropInst/PropInst/ExampleProperties>. 
+
+We describe details of the property language in the next section. 
 
 ## AV annotations
 
