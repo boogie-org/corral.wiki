@@ -9,7 +9,7 @@ These modules can be built by building **AddOns\AngelicVerifierNull\AngelicVerif
 
 ### **AngelicVerifierNull.exe**
 
-This is the basic engine. It is a wrapper around Corral. It takes a Boogie file as input with a single declared entrypoint. It performs "angelic" reachability, starting from the entrypoint, looking for assertion violations. It distinguishes between *demonic non-determinism* (which is the default non-determinism in Boogie) and *angelic non-determinism*. The latter is obtained by declaring a procedure (without an implementation) as:
+This is the basic engine. It is a wrapper around Corral. It takes a Boogie file as input with **a single declared entrypoint**. It performs "angelic" reachability, starting from the entrypoint, looking for assertion violations. It distinguishes between *demonic non-determinism* (which is the default non-determinism in Boogie) and *angelic non-determinism*. The latter is obtained by declaring a procedure (without an implementation) as:
 
 ```procedure {:AngelicUnknown} unknown(a:int) returns (b:int);```
 
@@ -48,10 +48,13 @@ It takes a program, and runs AvHarnessInstrument on it. If the input program had
 
 ### **PropInst.exe**
 
+The property instrumentation tool PropInst.exe takes as input (a) a Boogie file, and (b) an AV property (AVP) file (.avp extension) and produces a new Boogie file where the properties are instrumented. We describe details of the property language in the next section. 
 
 ## AV annotations
 
 ## AV Property (AVP) language
+
+
 
 ## AV Regressions
 
