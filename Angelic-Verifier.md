@@ -96,11 +96,31 @@ Then add the annotation {:ref "M"} on the declaration of formal x, where M is th
 In Angelic Verification, given that we start exploration of the code from any procedure in the program, we drop the static initialization of global variables. 
 However, in many applications of AV to SDV, we do need to retain some amount of "default" initialization of the memory. Any procedure tagged with {:ProgramInitialization} is called before AV starts exploration. (This is done by AvHarnessInstrumentation. AngelicVerification.exe does not understand this flag or concepts as static initialization of memory.) The flag */delayInitialization* delays the initialization after assigning non-deterministic values to the unknowns. 
 
+### Annotations understood by AliasAnalysis
 
+**{:allocator}** tag on procedure declaration. Use this on "malloc" and its variants.
 
+**{:aliasingQuery}** tag on functions. These functions must take two arguments of the same type and return bool. Any use of such functions, say "f(x,y)" will get resolved to "false" if x and y do not alias, and will get resolved to "x == y" if they may possibly alias.
+
+### Annotations understood by AV
+
+(For most part, we do not have to worry about running AV directly. We will always be running AVH first.)
+
+**{:entrypoint}** tag on procedure declaration. Marks the unique entrypoint of the program. Must be used.
+
+**{:AngelicUnknown}** tag on a procedure without a body. Such procedures must have a single OUT parameter. The return value is assumed to be angelic. AV only constrains angelic values. Everything else (all other sources of non-determinism) are considered demonic.
+
+**{:ReachableStates}** tag on a function. The function must be bool -> bool. For example,
+```
+function {:ReachableStates} MustReach(bool) : bool;
+```
+Inserting "assume MustReach(e);" means that the program must have at least one execution that reaches this statement and satisfies e. In other words, "assert !e" must not be provable.
 
 ## AV Property (AVP) language
 
+```
+Coming soon!
+```
 
 
 ## AV Regressions
