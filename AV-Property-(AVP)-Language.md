@@ -4,6 +4,8 @@ We will informally sketch the AVP language here. A formal description will follo
 
 At a high-level, a property file allows to define a set of Boogie to Boogie source transformations on a given input Boogie (.bpl extension) file. These rules are specified as a set of *pattern matching* rules on the *Statements* of a Boogie file and the corresponding *instrumentation* for any pattern matches. 
 
+We will use the following example as a running example <https://github.com/boogie-org/corral/blob/master/AddOns/PropInst/PropInst/ExampleProperties/useafterfree-razzle.avp>
+ 
 An AVP file consists of four sections:
 
 ### Global Declarations
@@ -23,16 +25,48 @@ GlobalDeclarations
     }
 }
 ```
+This section can be used to define well-formed Boogie declarations, definitions, axioms, constants, functions that are copied *verbatim* to the output instrumented file at the global level. 
 
 ### Template Variable Declarations
+This section is used to declare *template* variables that are used to define the source code "patterns" in the input Boogie file. The template variables will be matched against expressions, procedures of the same "type". 
 
 ```
+TemplateVariables
+{
+    // Matches any expression of type int
+    var p : int;
+
+    // Matches any procedure that takes an int type as argument and returns a bool type
+    procedure anyProc({:pointer} q : int) returns(r: bool);
+}
 ```
 
 ### Statement Instrumentation Rules
 
+There can be a set of statement instrumentation rules that are enclosed within a **CmdRule{lhsCmds} --> {rhsCmds}** scope. Both *lhsCmds* and *rhsCmds* are a sequence of Boogie statements. 
+
 ```
+CmdRule
+{
+  // the sequence of statements to match
+  assume {:nonnull} p != NULL;
+}
+-->
+{
+  // the replacement statements
+  #this;
+  assert (validFree[p] || p == 0); 
+}
 ```
+
+The commands left of the "-->" (*lhsCmds*) are the commands to match.
+These are matched to the same Boogie command in the instrumented program.
+The *lhsCmds* commands should be read as disjoined, i.e., if at least one of the statements in the sequence matches, the rule triggers. 
+In case there is a match, the *lhsCmds* are replaced with *rhsCmds* after suitable substitutions. 
+
+If there are several matches (in the same rule or in different rules), the first match is taken, the rest are skipped.
+
+The statement **#this* is interpreted specially. It will be replaced with the matched command as it appeared in the original boogie program. This is the *only* extension beyond legal Boogie statements supported in *rhsCmds*.
 
 ### Procedure Definition Instrumentation Rules
 
