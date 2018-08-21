@@ -91,6 +91,8 @@ Note that *rhsCmds* can insert entire procedure calls as statements. The definit
 
 For each of the procedure declarations in *procDecls* that match, the *rhsCmds* (after substitution) are inserted at the start of the procedure definition. If the definition of the procedure does not exist, it creates a definition with *rhsCmds*. 
 
+Note that the procedure declarations in *lhsCmds* are not template variables. We match procedures by their type and name (unless *{:NameMatches regex}* is used). 
+
 ## Annotations specific to AVP
 
 ```
