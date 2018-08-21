@@ -87,7 +87,9 @@ ProcedureRule
     return;
 }
 ```
-Note that *rhsCmds* can insert entire procedure calls as statements. The definition of such procedures has to exist either in the input Boogie file, or can be defined within the *GlobalDeclarations*. 
+Note that *rhsCmds* can insert entire procedure calls as statements. The definition of such procedures has to be defined/declared in the input Boogie file, or within the *GlobalDeclarations*. 
+
+For each of the procedure declarations in *procDecls* that match, the *rhsCmds* (after substitution) are inserted at the start of the procedure definition. If the definition of the procedure does not exist, it creates a definition with *rhsCmds*. 
 
 ## Annotations specific to AVP
 
