@@ -116,6 +116,12 @@ function {:ReachableStates} MustReach(bool) : bool;
 ```
 Inserting "assume MustReach(e);" means that the program must have at least one execution that reaches this statement and satisfies e. In other words, "assert !e" must not be provable.
 
+##{:propertyMap}** tag is used to denote that a map is used for specification, and distinguish it from maps present in the input boogie file. This is interpreted by AV to infer specifications. 
+
+```
+var {:propertyMap} validFree : [int] bool;
+```
+
 ## AV Property (AVP) language
 
 A quick introduction to AVP language is present here <https://github.com/boogie-org/corral/wiki/AV-Property-(AVP)-Language>. 
