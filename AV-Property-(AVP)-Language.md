@@ -9,7 +9,19 @@ An AVP file consists of four sections:
 ### Global Declarations
 
 ```
+GlobalDeclarations
+{
+    //(Global) Variable declarations 
+    var validFree : [int] bool;
 
+    //Procedure declarations 
+    procedure  freedNondetFn() returns (r:bool);
+
+    //Auxiliary Procedure definitions
+    procedure {:corralExtraInitExtension} cEIE() {
+       assume (forall x:int :: validFree[x]); 
+    }
+}
 ```
 
 ### Template Variable Declarations
