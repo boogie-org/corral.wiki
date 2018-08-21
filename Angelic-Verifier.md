@@ -118,9 +118,7 @@ Inserting "assume MustReach(e);" means that the program must have at least one e
 
 ## AV Property (AVP) language
 
-```
-Coming soon!
-```
+A quick introduction to AVP language is present here <https://github.com/boogie-org/corral/wiki/AV-Property-(AVP)-Language>. 
 
 
 ## AV Regressions
