@@ -93,7 +93,7 @@ For each of the procedure declarations in *procDecls* that match, the *rhsCmds* 
 
 Note that the procedure declarations in *lhsCmds* are not template variables. We match procedures by their type and name (unless *{:NameMatches regex}* is used). 
 
-## Annotations specific to AVP
+## Attributes understood by AVP
 
 ```
 Coming soon!
